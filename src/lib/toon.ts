@@ -30,7 +30,10 @@ export function searchResultsToToon(items: SearchResultItem[], query: string): s
   for (const item of items) {
     const expired = item.isExpired ? " [EXPIRADO]" : "";
     const title = item.title.replace(/\|/g, "/").trim() + expired;
-    lines.push(`${item.id}|${item.price}|${item.temperature}|${item.merchant}|${title}|${item.url}`);
+    const publishedAt = item.publishedAt
+      ? new Date(item.publishedAt * 1000).toISOString().replace(".000Z", "Z")
+      : "-";
+    lines.push(`${item.id}|${item.price}|${item.temperature}|${item.merchant}|${title}|${item.url}|${publishedAt}`);
   }
   return lines.join("\n");
 }

@@ -209,6 +209,8 @@ Herramientas MCP expuestas:
 - `chollometro_get_deal`: Ficha detallada con cupón y descripción (`threadId`, `format: toon|json`).
 - `chollometro_clean_url`: Resuelve el enlace final de la tienda sin afiliados ni rastreadores (`threadId`).
 
+Los resultados de búsqueda incluyen `publishedAt` cuando la página lo proporciona: segundos Unix en JSON y fecha UTC ISO 8601 al final de cada fila TOON (`-` si falta). La misma información está disponible en el comando `search` del CLI.
+
 ### 10. Formato Ultra-Compacto para LLMs (`--toon`)
 Reduce la sobrecarga de tokens frente a JSON omitiendo comillas, llaves y delimitadores redundantes:
 ```bash

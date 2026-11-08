@@ -39,6 +39,7 @@ export interface SearchResultItem {
   merchant: string;
   url: string;
   isExpired: boolean;
+  publishedAt?: number;
 }
 
 export interface CommentItem {

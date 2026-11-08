@@ -2,6 +2,21 @@ import got from "got";
 import * as cheerio from "cheerio";
 import type { SearchResultItem } from "../types/index.js";
 
+function parsePublishedAt(value: unknown): number | undefined {
+  let seconds: number;
+  if (typeof value === "number") {
+    seconds = value;
+  } else if (typeof value === "string" && value.trim()) {
+    const trimmed = value.trim();
+    seconds = /^\d+$/.test(trimmed) ? Number(trimmed) : Date.parse(trimmed) / 1000;
+  } else {
+    return undefined;
+  }
+  return Number.isFinite(seconds) && seconds > 0 && Number.isFinite(new Date(seconds * 1000).getTime())
+    ? seconds
+    : undefined;
+}
+
 export async function searchDeals(
   query: string,
   options: { page?: number; hideExpired?: boolean } = {}
@@ -21,6 +36,10 @@ export async function searchDeals(
     timeout: { request: 10000 },
   }).text();
 
+  return parseSearchResults(html);
+}
+
+export function parseSearchResults(html: string): SearchResultItem[] {
   const $ = cheerio.load(html);
   const results: SearchResultItem[] = [];
 
@@ -45,6 +64,7 @@ export async function searchDeals(
         const merchant = t.merchant?.merchantName || t.linkHost || "Online";
         const url = `https://www.chollometro.com/ofertas/${t.titleSlug || id}-${id}`;
         const isExpired = Boolean(t.isExpired);
+        const publishedAt = parsePublishedAt(t.publishedAt);
 
         results.push({
           id,
@@ -54,6 +74,7 @@ export async function searchDeals(
           merchant,
           url,
           isExpired,
+          publishedAt,
         });
       }
     } catch {
@@ -78,6 +99,9 @@ export async function searchDeals(
       const temperature = $el.find(".cept-vote-temp").first().text().trim() || "0°";
       const merchant = $el.find(".cept-merchant-link, .text--color-charcoal").first().text().trim() || "Desconocido";
       const isExpired = $el.hasClass("is-expired");
+      const publishedAt = parsePublishedAt(
+        $el.attr("data-published-at") || $el.find("time[datetime]").first().attr("datetime")
+      );
 
       results.push({
         id,
@@ -87,6 +111,7 @@ export async function searchDeals(
         merchant,
         url,
         isExpired,
+        publishedAt,
       });
     });
   }
