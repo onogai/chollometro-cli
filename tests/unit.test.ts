@@ -7,6 +7,7 @@ import { saveFavorite, loadFavorites, removeFavorite, clearFavorites } from "../
 import { saveConfig, loadConfig } from "../src/lib/config.js";
 import { dealsToToon, dealDetailToToon } from "../src/lib/toon.js";
 import type { Deal } from "../src/types/index.js";
+import { TOOLS } from "../src/lib/mcp.js";
 
 test("URL Cleaner: elimina parámetros de afiliación y tracking", () => {
   const dirtyAmazon = "https://www.amazon.es/dp/B08N5WRWNW?tag=chollometro-21&ascsubtag=123456&utm_source=pepper&ref=pep";
@@ -107,4 +108,14 @@ test("TOON: serialización ultra-compacta para LLMs", () => {
   const toonDetail = dealDetailToToon(mockDeals[0]);
   assert.ok(toonDetail.includes("[CHOLLO_DETALLE]: id=1001"));
   assert.ok(toonDetail.includes("cupon: DESCUENTO5"));
+});
+
+
+test("MCP: declares read-only effects for each current tool", () => {
+  assert.equal(TOOLS.length, 5);
+  for (const tool of TOOLS) {
+    assert.equal(tool.annotations.readOnlyHint, true, tool.name);
+    assert.equal(tool.annotations.destructiveHint, false, tool.name);
+    assert.equal(tool.annotations.openWorldHint, true, tool.name);
+  }
 });

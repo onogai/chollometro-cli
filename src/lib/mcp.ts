@@ -9,9 +9,10 @@ import { dealsToToon, dealDetailToToon, searchResultsToToon, commentsToToon } fr
  * Compatible con clientes Claude Code, Cursor, Pi-Mesh y pasarelas MCP.
  */
 
-const TOOLS = [
+export const TOOLS = [
   {
     name: "chollometro_hot_deals",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Consulta las ofertas más destacadas y calientes en Chollometro ordenadas por temperatura.",
     inputSchema: {
       type: "object",
@@ -35,6 +36,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_search_deals",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Busca ofertas en Chollometro por palabra clave o producto.",
     inputSchema: {
       type: "object",
@@ -65,6 +67,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_get_deal",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Obtiene el detalle completo de un chollo incluyendo cupones, descripción y enlace.",
     inputSchema: {
       type: "object",
@@ -85,6 +88,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_clean_url",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Resuelve el enlace de salto de Chollometro a la tienda final purgando rastreadores y afiliados.",
     inputSchema: {
       type: "object",
@@ -99,6 +103,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_get_comments",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Lee los comentarios y opiniones de la comunidad de Chollometro sobre una oferta.",
     inputSchema: {
       type: "object",
