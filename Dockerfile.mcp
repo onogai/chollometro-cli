@@ -1,0 +1,8 @@
+FROM node:24-bookworm-slim
+RUN npm install --global --no-audit --no-fund supergateway@4.2.2
+WORKDIR /opt/mcp
+COPY package.json package-lock.json tsconfig.json tsup.config.ts ./
+COPY src/ ./src/
+RUN npm ci --no-audit --no-fund && npm run build
+USER node
+ENTRYPOINT ["supergateway"]
