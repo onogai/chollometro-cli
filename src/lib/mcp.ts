@@ -9,9 +9,12 @@ import { dealsToToon, dealDetailToToon, searchResultsToToon, commentsToToon } fr
  * Compatible con clientes Claude Code, Cursor, Pi-Mesh y pasarelas MCP.
  */
 
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
+
 const TOOLS = [
   {
     name: "chollometro_hot_deals",
+    annotations: READ_ONLY,
     description: "Consulta las ofertas más destacadas y calientes en Chollometro ordenadas por temperatura.",
     inputSchema: {
       type: "object",
@@ -35,6 +38,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_search_deals",
+    annotations: READ_ONLY,
     description: "Busca ofertas en Chollometro por palabra clave o producto.",
     inputSchema: {
       type: "object",
@@ -65,6 +69,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_get_deal",
+    annotations: READ_ONLY,
     description: "Obtiene el detalle completo de un chollo incluyendo cupones, descripción y enlace.",
     inputSchema: {
       type: "object",
@@ -85,6 +90,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_clean_url",
+    annotations: READ_ONLY,
     description: "Resuelve el enlace de salto de Chollometro a la tienda final purgando rastreadores y afiliados.",
     inputSchema: {
       type: "object",
@@ -99,6 +105,7 @@ const TOOLS = [
   },
   {
     name: "chollometro_get_comments",
+    annotations: READ_ONLY,
     description: "Lee los comentarios y opiniones de la comunidad de Chollometro sobre una oferta.",
     inputSchema: {
       type: "object",
